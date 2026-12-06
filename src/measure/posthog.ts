@@ -8,7 +8,8 @@ import type { AnalyticsEvent } from './catalog.ts';
 export type PostHogRegion = 'us' | 'eu';
 
 export function posthogAdapter(key: string, region: PostHogRegion = 'us'): AnalyticsAdapter {
-  const url = `/ingest/${region}/i/v0/e/`;
+  // No trailing slash: Vercel rewrites do not match `/ingest/us/i/v0/e/` (404), and PostHog accepts the path without it.
+  const url = `/ingest/${region}/i/v0/e`;
   const referringDomain = (() => {
     try { return document.referrer ? new URL(document.referrer).hostname : '$direct'; } catch { return '$direct'; }
   })();
