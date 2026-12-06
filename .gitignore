@@ -9,6 +9,7 @@ dist/
 *.local
 .env
 .env.*
+!.env.example
 screens/
 
 # Files that name the provisional prospect — keep out of git and any deploy

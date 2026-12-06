@@ -1,6 +1,6 @@
 # FORMIQ — Success metrics and event instrumentation
 
-Status: prototype instrumentation, added in session 13 (2026-12-05). Events go to a local console logger only. No analytics service is installed, and nothing is sent anywhere.
+Status: prototype instrumentation, added in session 13 (2026-12-05). Since 2026-12-06, customer sessions can go to PostHog (no SDK; a same-address `/ingest` relay in `vercel.json`) when the build has `VITE_POSTHOG_KEY`. Without it, events go to the console logger only. Demo and internal sessions never leave the browser.
 
 ## The story this measures
 
@@ -24,6 +24,8 @@ The prototype can measure the first half of that story honestly. The second half
 | Supporting | Quote request conversion | `quote_request_submitted` ÷ `brief_generated` | No. Only `quote_request_started` can be measured today |
 | Supporting | Supplier lead acceptance rate | `lead_qualified (accepted)` ÷ `quote_request_submitted` | No |
 | Supporting | Customer-reported improvement in understanding | Share of `experience_feedback` answers that are `much_clearer` or `somewhat_clearer` | Yes (optional, so response bias applies) |
+
+**Arrival: don't assume a longer intro helps.** Compare `conversation_started ÷ experience_viewed` and early abandonment (sessions with `arrival_started` but no further event) between `variant = full` and `variant = short`, and against `arrival_completed.ms` / `hero_interactive.ms`. If the full arrival doesn't lift the start rate, shorten it or make `short` the default. `visit` is per browser session only (nothing persistent is stored), so "returning" means a reload or revisit in the same tab session.
 
 **Commercial impact must be judged against a baseline.** Compare each metric with the supplier's existing enquiry rate before launch, or run a controlled test. Enquiries that pass through FORMIQ are *attributed*, not *incremental*: some of those buyers would have enquired anyway.
 
@@ -51,6 +53,11 @@ The source of truth is `src/measure/catalog.ts` (`EVENT_DEFS`).
 | `quote_request_submitted` | Endpoint accepts the enquiry | Server acknowledgement + reference | Once | **Server**: never emitted in the prototype |
 | `lead_qualified` | Supplier accepts or rejects the enquiry | Supplier decision recorded | Once | **Supplier**: never inferred from downloads or emails |
 | `experience_feedback` | Optional clarity question answered | One of three answers | Once | Browser |
+| `arrival_started` | The page mounts and an arrival plays | `variant` (full / short / reduced), `visit` (first / returning) | Once | Browser |
+| `arrival_completed` | The arrival finishes on its own | `ms`: real elapsed time from start | Once | Browser |
+| `arrival_skipped` | Skip intro, Escape, click/tap, scroll, or the 6 s safety timeout | `ms` and `method` | Once | Browser |
+| `hero_interactive` | The primary CTA is on screen | `ms` since navigation start: real time-to-usable | Once | Browser |
+| `asset_load_failed` | Display fonts, the 3D scene/WebGL or the assistant character fails | `asset` and the `fallback` used; the page carries on | Per failure | Browser |
 
 ## Keeping data clean
 

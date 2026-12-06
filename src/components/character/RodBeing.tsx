@@ -51,7 +51,8 @@ function halfHeight(form: Form, u: number, v: number, t: number, settle: number)
 
 type Gap = [center: number, half: number];
 
-export function RodBeing({ form, state, size, label, onFail }: { form: Form; state: AIState; size: number; label?: string; onFail?: () => void }) {
+/** `phase` fixes the animation clock's start (seconds) so a choreographed entrance always sees the same scan sweep; omit it for a random start. */
+export function RodBeing({ form, state, size, label, onFail, phase }: { form: Form; state: AIState; size: number; label?: string; onFail?: () => void; phase?: number }) {
   const host = useRef<HTMLDivElement>(null);
   const stateRef = useRef(state), formRef = useRef(form);
   stateRef.current = state; formRef.current = form;
@@ -110,7 +111,7 @@ export function RodBeing({ form, state, size, label, onFail }: { form: Form; sta
     const wForm: Record<Form, number> = { head: 0, block: 0, bubble: 0 }; wForm[formRef.current] = 1;
     const look = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), scl = new THREE.Vector3(), col = new THREE.Color();
-    let t = Math.random() * 10, last = performance.now(), raf = 0, visible = true, nextBlink = 2 + Math.random() * 3, blinkT = -1, prev = stateRef.current, hopT = 9;
+    let t = phase ?? Math.random() * 10, last = performance.now(), raf = 0, visible = true, nextBlink = 2 + Math.random() * 3, blinkT = -1, prev = stateRef.current, hopT = 9;
 
     const draw = (blink: number, hop: number) => {
       const fs = FORMS.filter((f) => wForm[f] > 0.001);

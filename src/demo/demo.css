@@ -32,26 +32,32 @@ html, body { overflow: hidden; }
 @keyframes dm-spot { 0% { box-shadow: 0 0 0 1px #fff, 0 0 0 0 rgb(236 235 230 / 0.5); } 70% { box-shadow: 0 0 0 1px #fff, 0 0 0 16px rgb(236 235 230 / 0); } 100% { box-shadow: 0 0 0 1px #fff, 0 0 0 6px rgb(236 235 230 / 0.12), 0 0 40px rgb(236 235 230 / 0.25); } }
 
 /* ── Problem ─────────────────────────────────────────────────────────────────────────────────────────────────── */
-.dm-problem { position: absolute; inset: 0; z-index: 40; background: #060708; display: grid; align-content: center; padding: 0 9vw; overflow: hidden; visibility: hidden; }
+.dm-problem { position: absolute; inset: 0; z-index: 40; background: var(--color-bg); overflow: hidden; visibility: hidden; }
 .dm-jargon { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: space-evenly; justify-content: space-around; gap: 6vh 6vw; padding: 8vh 6vw; pointer-events: none; }
-.dm-jargon span { font: 400 clamp(12px, 1vw, 19px) var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: rgb(236 235 230 / 0.13); transform: translateY(calc(sin(var(--i) * 1.7) * 3vh)); }
-.dm-words { position: relative; display: grid; gap: 0.02em; }
-.dm-word { font-size: clamp(56px, 7.2vw, 150px); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98; color: var(--color-ink); }
-.dm-word:nth-child(2) { color: #c9c8c2; }
-.dm-word:nth-child(3) { color: #9e9d97; }
-.dm-word:nth-child(4) { color: #75756f; }
-.dm-problem-line { position: absolute; left: 9vw; right: 9vw; top: 50%; transform: translateY(-50%); margin: 0; font-size: clamp(36px, 4.2vw, 84px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; max-width: 16ch; }
+.dm-jargon span { font: 400 clamp(12px, 1vw, 19px) var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: rgb(236 235 230 / 0.22); transform: translateY(calc(sin(var(--i) * 1.7) * 3vh)); }
+/* Under the arrival's Blocky (centred at 50% − 104u), where the F will be drawn a moment later. */
+.dm-problem-line { position: absolute; left: 0; right: 0; top: 55vh; margin: 0 auto; text-align: center; font-size: clamp(36px, 4.2vw, 84px); line-height: 1.05; max-width: 24ch; text-wrap: balance; color: var(--color-ink); }
 
 /* ── Captions: over the 3D workspace, bottom left ─────────────────────────────────────────────────────────────── */
 .dm-caps { position: absolute; left: calc(40vw + 12px); right: 12px; bottom: 12px; height: 46vh; z-index: 30; pointer-events: none; border-radius: 0 0 14px 14px; overflow: hidden; }
 .dm-cap-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgb(3 6 14 / 0.88), rgb(3 6 14 / 0.55) 45%, transparent); opacity: 0; transition: opacity 600ms; }
 .demo-root[data-phase="film"][data-captions="true"] .dm-cap-scrim { opacity: 1; }
+html[data-arrival] .dm-cap-scrim { opacity: 0 !important; transition: none; }
 .demo-root[data-captions="false"] .dm-cap { display: none; }
-.dm-cap { position: absolute; left: 4.2vw; right: 4vw; bottom: 7vh; margin: 0; font-size: clamp(34px, 3.1vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; color: #f4f3ee; max-width: 15ch; text-wrap: balance; visibility: hidden; text-shadow: 0 2px 30px rgb(0 0 0 / 0.5); }
+.dm-cap { position: absolute; left: 4.2vw; right: 4vw; bottom: 7vh; margin: 0; font-size: clamp(34px, 3.1vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; color: #f4f3ee; max-width: 27ch; text-wrap: balance; visibility: hidden; text-shadow: 0 2px 30px rgb(0 0 0 / 0.5); }
 .dm-cap .w { display: inline-block; white-space: pre; }
 
+/* ── Cursor: signal-blue tip and click ripple, above the app and the sheet, below the brand ── */
+.dm-cursor { position: absolute; left: 0; top: 0; z-index: 44; pointer-events: none; visibility: hidden; will-change: transform; }
+.dm-cursor-arrow { display: block; transform-origin: 2px 2px; filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.55)); }
+.dm-cursor-arrow path { fill: var(--acc); stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.dm-cursor-ring { position: absolute; left: -26px; top: -26px; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--acc); background: color-mix(in srgb, var(--acc) 22%, transparent); opacity: 0; }
+.demo-root[data-phase="landing"] .dm-cursor { display: none; }
+
 /* ── Brand ───────────────────────────────────────────────────────────────────────────────────────────────────── */
-.dm-brand { position: absolute; inset: 0; z-index: 45; display: grid; place-content: center; justify-items: center; text-align: center; background: radial-gradient(80% 70% at 50% 50%, #16171a 0%, #050608 70%); visibility: hidden; }
+.dm-brand { position: absolute; inset: 0; z-index: 45; display: grid; place-content: center; justify-items: center; text-align: center; visibility: hidden; }
+.dm-brand-bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(80% 70% at 50% 50%, #16171a 0%, #050608 70%); }
+.dm-exit-bk { width: 168px; height: 168px; margin-bottom: 3vh; transform-origin: 50% 50%; visibility: hidden; }
 .dm-brand-mark { margin: 0; font-size: clamp(80px, 11vw, 220px); font-weight: 650; letter-spacing: 0.32em; margin-right: -0.32em; line-height: 1; }
 .dm-brand-line { margin: 3vh 0 0; font-size: clamp(22px, 2vw, 40px); font-weight: 500; letter-spacing: -0.02em; color: #d6d5cf; }
 .dm-brand-meta { margin: 5vh 0 0; font: 400 clamp(11px, 0.85vw, 16px) var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-3); }
@@ -105,7 +111,6 @@ html, body { overflow: hidden; }
   .dm-cap { left: 6vw; right: 6vw; bottom: 3.2vh; font-size: clamp(28px, 7.6vw, 44px); max-width: 13ch; }
   .dm-problem { padding: 0 8vw; }
   .dm-problem-line { left: 8vw; right: 8vw; font-size: clamp(34px, 9vw, 52px); }
-  .dm-word { font-size: clamp(48px, 13vw, 80px); }
   .dm-jargon span { font-size: 10px; }
   .dm-brand-mark { font-size: clamp(64px, 17vw, 120px); }
   .dm-brand-line { font-size: clamp(20px, 5.4vw, 30px); }
@@ -114,13 +119,12 @@ html, body { overflow: hidden; }
 }
 
 /* ── FORMIQ ── */
-.dm-word, .dm-cap { font-family: var(--font-display); font-weight: var(--display-weight); font-variation-settings: var(--display-axes); letter-spacing: var(--display-tracking); }
-.dm-word { font-weight: 300; font-size: clamp(64px, 8.3vw, 172px); line-height: 0.95; }
-.dm-problem-line { font-family: var(--font-display); font-weight: 300; font-variation-settings: var(--display-axes); letter-spacing: var(--display-tracking); font-size: clamp(42px, 4.85vw, 96px); line-height: 0.98; }
+.dm-cap { font-family: var(--font-display); font-weight: var(--display-weight); font-variation-settings: var(--display-axes); letter-spacing: var(--display-tracking); }
+.dm-problem-line { font-family: var(--font-display); font-weight: 300; font-variation-settings: var(--display-axes); letter-spacing: var(--display-tracking); font-size: clamp(40px, 3.9vw, 80px); line-height: 1; }
 @media (max-width: 860px) { .dm-problem-line { font-size: clamp(38px, 10.4vw, 60px); } }
 /* Captions sit over moving 3D: one step heavier than headlines so the modules hold up. */
-.dm-cap { font-weight: 400; font-size: clamp(38px, 3.55vw, 74px); line-height: 1; }
-@media (max-width: 860px) { .dm-cap { font-size: clamp(32px, 8.6vw, 50px); } .dm-word { font-size: clamp(54px, 15vw, 92px); } }
+.dm-cap { font-weight: 400; font-size: clamp(36px, 3.2vw, 66px); line-height: 1; }
+@media (max-width: 860px) { .dm-cap { font-size: clamp(32px, 8.6vw, 50px); } }
 svg.dm-brand-mark { width: clamp(420px, 46vw, 900px); margin: 0; letter-spacing: 0; }
 .dm-brand-line { font-family: var(--font-display); font-weight: 300; font-variation-settings: var(--display-axes); letter-spacing: var(--display-tracking); }
 .dm-landing-mark { letter-spacing: 0; margin-left: 0; }
@@ -130,5 +134,23 @@ svg.dm-brand-mark { width: clamp(420px, 46vw, 900px); margin: 0; letter-spacing:
 
 /* The brief's sheet preview is portalled into this host: above the app, below captions (30) and brand (45). */
 .dm-sheet-host { position: absolute; inset: 0; z-index: 29; pointer-events: none; }
+/* The app's sticky top bar (z 30) would cover the sheet's own bar (title, Download PDF, Close) in the film. */
+.demo-root .topbar { z-index: 28; }
 .dm-sheet-host > * { pointer-events: auto; }
 .dm-sheet-host .sheets-bar { padding-left: calc(40vw + 20px); }
+
+/* Film (landscape): the whole first sheet, as large as the screen allows, with a slow push-in; its caption sits on one
+   line in the band beneath it, never on the paper. The scrim of the 3D captions stays off while the sheet is up. */
+@media (min-width: 861px) {
+  .dm-sheet-host .sheets-bar { padding-left: 20px; }
+  .dm-sheet-host .sheets-scroll { overflow: hidden; padding: 2.2vh 0 0; align-content: start; }
+  .dm-sheet-host .sheets-stack { zoom: 1.04 !important; transform-origin: 50% 0; }
+  .dm-sheet-host .sheets-root[data-open="true"] .sheets-stack { animation: dm-push 5.4s cubic-bezier(.25,.1,.25,1) both; }
+  .dm-sheet-host .sheet + .sheet { display: none; }
+  .demo-root[data-sheet="true"] .dm-cap-scrim { opacity: 0 !important; }
+}
+@keyframes dm-push { from { transform: scale(0.97); } to { transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .dm-sheet-host .sheets-root[data-open="true"] .sheets-stack { animation: none; } }
+.dm-caps-sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 15vh; z-index: 31; pointer-events: none; }
+.demo-root[data-captions="false"] .dm-caps-sheet { display: none; }
+.dm-caps-sheet .dm-cap { left: 0; right: 0; bottom: 4.6vh; margin: 0 auto; max-width: none; text-align: center; white-space: nowrap; font-size: clamp(32px, 2.9vw, 58px); }

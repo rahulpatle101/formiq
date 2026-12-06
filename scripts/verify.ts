@@ -206,7 +206,8 @@ check('gate tolerates garbage', toSteps('nonsense').length === 0 && toSteps(null
   check('analytics: free text / emails stripped by the allow-list', !('email' in evil.props) && !('note' in evil.props) && (evil.props as { delivery: string }).delivery === 'simulated');
   check('analytics: sanitize keeps only enums, counts and flags', JSON.stringify(sanitize({ a: 'ok_token', b: 3, c: true, d: 'Two words', e: 'x@y.z', f: NaN, g: { x: 1 } }).clean) === JSON.stringify({ a: 'ok_token', b: 3, c: true }));
   check('analytics: envelope has session, timestamp, stage, elapsed, scenario, mode', ['session', 'ts', 'stage', 'elapsedMs', 'scenario', 'mode', 'assistant'].every((k) => k in buffer[0]));
-  check('analytics: every event has a trigger + success definition', Object.values(EVENT_DEFS).every((d) => d.trigger && d.success) && Object.keys(EVENT_DEFS).length === 14);
+  check('analytics: every event has a trigger + success definition', Object.values(EVENT_DEFS).every((d) => d.trigger && d.success) && Object.keys(EVENT_DEFS).length === 19);
+  check('analytics: arrival events are browser-side milestones (asset failures repeat)', ['arrival_started', 'arrival_completed', 'arrival_skipped', 'hero_interactive'].every((n) => MILESTONES.has(n as never) && EVENT_DEFS[n as keyof typeof EVENT_DEFS].emittedBy === 'browser') && !MILESTONES.has('asset_load_failed'));
   check('analytics: delivery/submission/qualification are not browser events', EVENT_DEFS.email_brief_sent.emittedBy === 'server' && EVENT_DEFS.quote_request_submitted.emittedBy === 'server' && EVENT_DEFS.lead_qualified.emittedBy === 'supplier' && MILESTONES.has('lead_qualified'));
   console.warn = warn;
   configureAnalytics({ mode: 'internal', adapters: [] });

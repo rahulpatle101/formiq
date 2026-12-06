@@ -9,6 +9,7 @@ import { int, pct, usd } from '@/lib/format';
 import { planLayout, rackKey, type Rack } from '@/scene/layout';
 import type { SceneMode, View } from '@/scene/WarehouseScene';
 import { FloorPlan } from './FloorPlan';
+import { track } from '@/measure/record';
 
 const loadScene = () => import('@/scene/WarehouseScene');
 const WarehouseScene = lazy(loadScene);
@@ -44,6 +45,7 @@ function SceneLoading() {
 class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() { track('asset_load_failed', { asset: 'scene', fallback: '2d' }); }
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 

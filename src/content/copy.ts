@@ -5,6 +5,8 @@
 // prices, capacities, reply times or customers, and every figure must come from the sample data, never be typed in by hand.
 
 export const COPY = {
+  /** The approved brand signature (docs/COPY_DIRECTION.md: brand places only). Shown once, briefly, in the arrival. */
+  brand: { signature: 'Your space, worked out.' },   // 2026-12-06: replaced "Intelligence takes shape." (founder)
   arrival: {
     eyebrow: 'Warehouse racking · new and used',
     // Round 4 angle 3, approved 2026-12-06: lead with the buyer's gain (a quote without follow-up rounds), not the work asked.
@@ -176,7 +178,7 @@ export const COPY = {
       'What you said goes in the brief. What you didn’t stays open.',
       'Two layouts. Each one gives something up.',
       `Used steel: ${saving} less in this sample.`,
-      'Your requirements. Your options. Your next step.',
+      'What’s known. What’s not. What it costs.',      // over the sheet, which shows exactly those three
     ],
   },
 } as const;

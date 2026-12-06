@@ -18,6 +18,7 @@ import * as THREE from 'three';
 import { BAY, BUILDING, CANT, LANE, RACK_LIMIT, STAGE_D, planLayout, rackKey, type Rack } from './layout';
 import type { Line, RackRef, SceneTarget } from '@/state/types';
 import { registerSnapshot } from './snapshot';
+import { sceneGate } from '@/arrival/gate';
 
 export type View = 'iso' | 'top';
 /** showcase: the finished sample, slowly orbiting · plan: empty planning canvas · zones: the building's areas · racks: the scenario. */
@@ -151,7 +152,8 @@ const RackModel = memo(function RackModel({ r, delay, lit, selected, leaving, on
       return;
     }
 
-    const pre = now - s.born; // ms relative to the drop starting
+    // The arrival can hold the first drop until its hand-off (sceneGate); later drops are never held.
+    const pre = now - Math.max(s.born, sceneGate.holdUntil + delay); // ms relative to the drop starting
     // Construction outline draws first (from 260 ms before the drop), shrinking onto the footprint.
     if (outline.current) {
       const t = THREE.MathUtils.clamp((pre + 260) / 260, 0, 1);
@@ -160,7 +162,8 @@ const RackModel = memo(function RackModel({ r, delay, lit, selected, leaving, on
       const sc = 1 + (1 - t) * 0.35;
       outlineObj.scale.set(sc, 1, sc);
     }
-    if (pre < 0) { b.visible = false; return; }
+    // Instanced parts ignore `visible`, so a waiting rack also collapses to nothing (the drop sets its scale each frame).
+    if (pre < 0) { b.visible = false; b.scale.setScalar(0.0001); return; }
     b.visible = true;
 
     // Drop with weight: gravity, a small bounce, squash on contact.
@@ -358,7 +361,7 @@ function CameraRig({ view, focus, racks, resetToken, mode }: { view: View; focus
 
   // Showcase: a slow architectural orbit until the customer touches the model.
   useFrame((_, dt) => {
-    if (mode === 'showcase' && !handled.current && ref.current && !reduced()) ref.current.rotate(Math.min(dt, 0.05) * 0.045, 0, true);
+    if (mode === 'showcase' && !handled.current && ref.current && !reduced() && performance.now() > sceneGate.holdUntil) ref.current.rotate(Math.min(dt, 0.05) * 0.045, 0, true);
   });
   const [target, setTarget] = useState<SceneTarget>('overview');
 
@@ -368,7 +371,7 @@ function CameraRig({ view, focus, racks, resetToken, mode }: { view: View; focus
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
-    const reveal = first.current && mode === 'showcase' && !reduced();
+    const reveal = first.current && mode === 'showcase' && !reduced() && !sceneGate.skipCameraReveal;
     const animate = (!first.current || reveal) && !reduced();
     first.current = false;
     const box = boxFor(target, racks);

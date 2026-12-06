@@ -1,0 +1,45 @@
+/* Arrival (src/arrival/ArrivalIntro.tsx). html[data-arrival] is set in main.tsx before the first render and removed
+   when the arrival ends (or after the 6 s safety timeout), so hidden content never flashes and never stays hidden.
+   Hiding is opacity only: the layout is final from the first frame, so nothing shifts. */
+html[data-arrival="full"] :is(.topbar, .context, .visual, .assistant, .orb-fab),
+html[data-arrival="short"] :is(.topbar, .context, .visual, .assistant, .orb-fab) { opacity: 0; }
+/* The docked Blocky waits for the intro's Blocky to land on it. */
+html[data-arrival="full"] :is(.orb-stage .orb-body, .orb-fab) { visibility: hidden; }
+html[data-arrival="reduced"] .shell { animation: arrival-fade 200ms ease-out both; }
+@keyframes arrival-fade { from { opacity: 0; } }
+
+.arrival { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+
+/* The floor: CSS 3D without perspective, tilted exactly like the scene's orthographic ISO camera. */
+.arr-wh { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform-origin: 50% 50%; }
+.arr-z { position: absolute; inset: 0; transform-style: preserve-3d; }
+.arr-floor { position: absolute; inset: 0; border: 1px solid #6b717b; }
+.arr-pins { position: absolute; inset: -60px; opacity: 0;
+  background-image: radial-gradient(circle, rgb(233 232 227 / 0.55) 1.3px, transparent 1.7px); background-size: 12.5px 12.5px; background-position: 6px 6px;
+  -webkit-mask: radial-gradient(closest-side, #000 50%, transparent); mask: radial-gradient(closest-side, #000 50%, transparent); }
+
+/* A rack: footprint + four faces + cap, raised by --s (0…1) so it can stand up and lie down again. */
+.arr-rk { position: absolute; transform-style: preserve-3d; transform: scale3d(1, 1, var(--s, 0.001)); }
+.arr-rk-plan { position: absolute; inset: 0; background: var(--color-ink); transform-origin: 50% 0; }
+.arr-rk-acc { position: absolute; inset: 0; background: var(--acc); transform-origin: 50% 0; }
+.arr-rk-f, .arr-rk-cap { position: absolute; }
+.arr-rk-cap { inset: 0; transform: translateZ(var(--h)); background: rgb(217 218 222 / 0.34); border: 1px solid rgb(233 232 227 / 0.75); }
+.arr-rk-f { border: 1px solid rgb(140 146 156 / 0.7);
+  background: linear-gradient(90deg, rgb(180 184 191 / 0.6) 1px, transparent 1px) 0 0 / 14px 100%,
+              linear-gradient(rgb(180 184 191 / 0.45) 1px, transparent 1px) 0 0 / 100% 20px, rgb(180 184 191 / 0.08); }
+.arr-rk-l, .arr-rk-r { top: 0; height: 100%; width: var(--h); transform-origin: 100% 50%; transform: rotateY(90deg); }
+.arr-rk-l { left: calc(var(--h) * -1); } .arr-rk-r { left: calc(100% - var(--h)); }
+.arr-rk-n, .arr-rk-s { left: 0; width: 100%; height: var(--h); transform-origin: 50% 100%; transform: rotateX(-90deg); }
+.arr-rk-n { top: calc(var(--h) * -1); } .arr-rk-s { top: calc(100% - var(--h)); }
+
+.arr-tag { position: absolute; left: 0; right: 0; margin: 0; text-align: center; overflow: hidden; opacity: 0; }
+.arr-tag span { display: inline-block; font: 500 13px/1.4 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-2); }
+
+.arr-bk { position: absolute; left: 0; top: 0; width: 132px; height: 132px; transform-origin: 50% 50%; clip-path: inset(100% 0 0 0); }
+
+/* Skip: always visible, first in tab order, never traps focus. */
+.arr-skip { position: fixed; right: 20px; bottom: 20px; z-index: 61; height: 30px; padding: 0 12px; border: 1px solid var(--color-line-2);
+  background: color-mix(in srgb, var(--color-bg) 80%, transparent); color: var(--color-ink-2); font: 500 12px/1 var(--font-sans); cursor: pointer; }
+.arr-skip:hover { color: var(--color-ink); border-color: #474747; }
+.arr-skip:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+@media (max-width: 860px) { .arr-skip { right: auto; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); } }

@@ -18,6 +18,7 @@ import { Discovery } from '@/journey/scenes/Discovery';
 import { Refine } from '@/journey/scenes/Refine';
 import { Brief } from '@/journey/scenes/Brief';
 import { COPY } from '@/content/copy';
+import { ArrivalIntro } from '@/arrival/ArrivalIntro';
 
 const MODE: Record<JourneyStage, SceneMode> = {
   arrival: 'showcase',
@@ -123,12 +124,14 @@ function ContextPanel() {
   );
 }
 
-export function Shell() {
+/** `arrival={false}`: the film (src/demo/) plays the arrival itself, on cue. */
+export function Shell({ arrival = true }: { arrival?: boolean } = {}) {
   const { orb, state } = useStore();
   const [sheet, setSheet] = useState(false);
   const stage = state.journey.stage;
   return (
     <div className="shell" data-stage={stage}>
+      {arrival && <ArrivalIntro />}
       <a href="#ask" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 btn btn-primary">Skip to assistant</a>
       <Header />
       <div className="hero-grid" inert={sheet}>

@@ -1,0 +1,14 @@
+# Never upload private business knowledge or local media to Vercel (mirrors .gitignore's private entries).
+docs/business/
+docs/private/
+CLAUDE.md
+MISSION.md
+RACK_RESEARCH.md
+openscreen/
+references/
+screens/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example

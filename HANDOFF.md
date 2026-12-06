@@ -5,6 +5,42 @@ This file never edits `docs/business/` directly.
 
 ---
 
+## Session 18 · 2026-12-06 · Film soundtrack + sharper render for social
+
+**Asked:** add music and sound effects to the landscape film before posting it on social (X first). Founder can produce in Ableton (Live 11) and wanted references, sample-pack direction, and timing to match, then went with a Suno track instead.
+
+**Done:**
+- **Direction:** minimal electronic with detailed UI sound design (references for feel: Max Cooper, Ryoji Ikeda / Alva Noto, Rival Consoles / Kiasmos, Jon Hopkins, Apple/Linear/Stripe launch films). Use minimal or microhouse, glitch/IDM, ambient and UI/foley packs. Avoid trap, EDM drops, lofi and epic orchestral. 120 BPM, D minor; Blocky gets a signature "blip".
+- **Ableton kit** in `screens/audio-kit/`: five MIDI layers (pad, drums, bass, build arp, FX one-shots), one multitrack file `00-FORMIQ-all-parts.mid` with a cue-guide track and markers, a guide click WAV, a preview MP4, and a README with the FX Drum Rack pad map. Generator: `screens/audio-kit/tools/make_kit.py`.
+- **Suno prompts:** full style, exclude and section prompts with a vibe, instruments and timestamps for each section. The founder generated "D Minor Resolve" (saved as `screens/audio-kit/suno-d-minor-resolve.mp3`, 52.0 s, -14.3 LUFS).
+- **Sharper render:** captions looked soft because the film is recorded at 1× DPR with JPEG frames. Re-recorded at 2× (3840×2160 capture), downscaled to 1080p, JPEG quality 100, CRF 14 → `screens/formiq-film-1920x1080-2x.mp4` (37.9 fps captured, 0 console errors). Recorder copy: `screens/audio-kit/tools/record2x.mjs`. The repo's `scripts/browser/record.mjs` is unchanged. The improvement is modest (cleaner small text, fewer JPEG specks); see `screens/audio-kit/caption-compare.png`.
+- **Final file to post:** `screens/formiq-film-1920x1080-2x-music.mp4`. 1920×1080, 30 fps, H.264 + AAC 320k, 53.6 s, -14.8 LUFS, true peak -1.2 dB. The Suno track is delayed 1.3 s. Measured sync: hero 5.67 → hit 5.70 · paper brief 38.23 → 38.20 · app brief 42.93 → 42.95 · logo 45.13 → 45.45.
+
+**Watch out:**
+- The cue times in the Ableton kit, its README and the Suno prompts were measured on the **pre-round-2 cut** (session 17 round 1). The round-2 film runs about **1.3 s later** throughout. Current cuts: 5.7 hero · 11.7 · 18.2 · 24.7 · 32.0 blue rods · **38.2 paper brief** · 42.9 · 45.1 logo. Shift the kit by +1.3 s (or regenerate with `make_kit.py`) before using it again.
+- `screens/formiq-film-1920x1080-music.mp4` (1×, music not delayed) is **1.3 s out of sync. Don't post it.**
+- The first 1.3 s of the final file is silent, because the music starts with the intro visuals. Trim the start if sound from frame one is wanted.
+- The Suno prompt title uses the old signature "Intelligence Takes Shape". The signature is now "Your space, worked out."
+- Posting Suno music commercially needs a paid Suno plan. `screens/` is git-ignored, so all of this is local only.
+
+**Open:** founder review of the final MP4 with sound; optional start trim; a vertical or square cut with music (the vertical film still predates the session 17 re-cut).
+
+---
+
+## Session 17 · 2026-12-06 · Film re-cut (landscape)
+
+**Asked:** re-record the demo video; founder feedback on the landscape cut: the word-stack opening had no subject, use the Blocky arrival as the entry, captions too narrow (wrapping after ~3 words), the sheet caption covered the sheet, end with Blocky as well as FORMIQ. Vertical out of scope.
+
+**Done:** opening rebuilt around Blocky (jargon drifts in, problem line, Blocky thinks and takes the jargon in, then the approved C1 arrival plays via `ArrivalIntro film` mode; `Shell arrival={false}` on the film page). Captions 15ch → 27ch. Sheet beat: the whole first sheet with a slow push-in, its caption on one line beneath it, held ~5 s. Ending: Blocky flies from the dock to centre, wordmark rises beneath, Blocky smiles. Film is now ~48 s. GSAP lag smoothing off in the film (it was stretching recordings). Rendered `screens/formiq-film-1920x1080.mp4` (52 s incl. end hold, ~38 fps captured).
+
+**Checks:** typecheck ✅ · verify ALL PASS · test:browser 98/98 · test:demo 19/19 · 0 console errors.
+
+**Round 2 (same session):** founder replaced the brand signature "Intelligence takes shape." with **"Your space, worked out."** (`COPY.brand.signature`: film end card and the live app's arrival) and the sheet caption with **"What's known. What's not. What it costs."**. The opening holds ~3 s on the problem line while Blocky thinks. A film-drawn cursor (signal blue, accent click ripple) now travels to every control the film uses. The sheet's own bar (Download PDF, Close) was hidden under the app's top bar in the film; it now shows. Re-rendered: 53.6 s file, ~56 fps captured. Checks: verify ALL PASS · test:browser 98/98 · test:demo 19/19 · 0 console errors. The dev study pages (`/art-direction/`, `/typography-lab/`, `/arrival-lab/`) still show the old line.
+
+**Open:** vertical MP4 (`formiq-film-1080x1920.mp4`) is from earlier today, before this re-cut; the vertical layout has not been reviewed with the new opening/ending. The /demo/ landing now shows the empty sample building (racks drop during the film's arrival).
+
+---
+
 ## Where things stand · updated 2026-12-05 (after session 12)
 
 **Status:** working local prototype of FORMIQ (fictional brand, sample data, simulated assistant). Not deployed. The folder is a git repo with no commits yet (everything is untracked). Confirm git-ignores for `docs/business/` and `docs/private/` before the first commit.
@@ -482,3 +518,55 @@ The clips set motion only; the palette stays graphite, chalk and signal blue.
 
 **Suggested PROGRESS.md entry** (adds no market evidence):
 > 2026-12-05 · Day 006 FORMIQ: the prototype journey now ends in a downloadable project brief (landscape drawing-set PDF), a consent-gated quote request (simulated) and email-a-copy (simulated). Added typed, PII-free event instrumentation with a brief-completion primary metric and a supplier-accepted-enquiries North Star (docs/METRICS.md). No live outreach, data collection or deployment. Commercial impact still needs a supplier baseline.
+
+---
+
+## Session 15 · 2026-12-06 · Cinematic arrival: "Blocky builds it"
+
+**Status:** working local prototype. Not committed, not deployed.
+
+**Founder decisions this session:** from four motion studies (A Structural Assembly, B Typographic Architecture, C Spatial Continuity, A+C) the founder chose **C**, then asked for Blocky to be part of it. Of three Blocky variants (C1 builds it, C2 rides along, C3 cameo) the founder chose **C1 · Blocky builds it**. Studies stay at `/arrival-lab/` (dev only).
+
+**Built**
+- `src/arrival/`: `plan.ts` (which arrival this load gets: full / short / reduced / none, plus `?arrival=replay|demo|off`), `gate.ts` (holds the 3D scene's own construction until the hand-off), `ArrivalIntro.tsx` (the sequence), `arrival.css`.
+- The sequence: Blocky thinks → the F stands up on an iso floor → Blocky smiles, "Intelligence takes shape." → the floor lands in the real camera's pose, the F's rods lie down on the real rack rows, and the real racks drop onto them → Blocky docks, the lockup builds, the hero follows.
+- Tied to real readiness: it waits only for fonts (max 900 ms, with Blocky thinking as the indicator). The 3D scene loads in parallel and never blocks.
+- Skip intro (first Tab stop), Escape, click, tap or scroll all end it at once. A 5 s watchdog applies. No focus trap, no layout shift. Reduced motion gets one 200 ms fade.
+- Returning visit (same session) gets a 0.6 s stagger. The only thing stored is `sessionStorage formiq.arrival.v1 = "1"`.
+- Analytics: `arrival_started`, `arrival_completed`, `arrival_skipped`, `hero_interactive` and `asset_load_failed`, all with real elapsed ms (docs/METRICS.md). `?arrival=demo` tags the session `demo`.
+- Scene fix found on the way: racks waiting to drop were still drawn (drei instances ignore `visible`). They now collapse to zero scale until they drop, which also tidies the existing reveal.
+- `COPY.brand.signature` added (the approved brand line, used only in the arrival).
+
+**Measured** (production build, headless Chrome, 1440 × 900, 5 first visits): CTA on screen at 1.5–1.7 s after navigation; arrival complete at 1.85–1.88 s.
+
+**Tests:** typecheck ✅ · build ✅ (the existing >500 kB chunk warning is unchanged) · `verify` 123/123 · `test:browser` 98/98 · `test:demo` 16/16 · `test:a11y` 41/41 · 0 console errors. Arrival checked by hand in headless Chrome: desktop 1440 × 900 and mobile 390 × 844 (frozen frames at the hand-off), reduced motion, Escape, click-through on the CTA, and the production Tab order.
+
+**Known gaps:** the hand-off is aligned by the camera's framing maths (within a few px at the two sizes checked). The intro Blocky is a temporary second character renderer for about 2 s. Not checked: Safari, Firefox, real phones, low-end GPUs. Whether the full arrival helps or hurts conversation starts is unknown until it has real traffic; METRICS.md says how to compare.
+
+**Open questions**
+1. Keep the full arrival as the first-visit default, or decide after a full-vs-short comparison?
+2. Re-record the film MP4s? `/demo/` doesn't use the arrival.
+
+**Suggested PROGRESS.md entry** (adds no market evidence):
+> 2026-12-06 · Day 006 FORMIQ: added a 1.8 s first-visit arrival in which the assistant character "builds" the brand mark, which becomes the 3D warehouse. It is tied to real loading, skippable, reduced-motion safe and instrumented (start/complete/skip, time-to-CTA). No outreach, data collection or deployment.
+
+---
+
+## Session 16 · 2026-12-06 · Arrival timing: let Blocky think
+
+**Founder feedback:** the arrival works but feels too fast; Blocky's loading animation isn't really seen.
+
+**Diagnosis:** Blocky eases into a new pose over ~0.4 s, its thinking ripple repeats about once a second, and its scan band takes ~1.8 s to cross its body (from a random start). The arrival gave it only 0.58 s of thinking, so the pose barely formed before it switched to smiling.
+
+**Research used**
+- Nielsen's limits: about 1 s keeps the flow of thought; 10 s is the edge of attention.
+- Loader minimums: 400–500 ms to avoid flicker (SAP Fiori, Firefox).
+- Template preloader cap: 1.5 s (Framer).
+- No reliable evidence that intros lower bounce rates.
+- Labour illusion: visible work can raise perceived value (Buell & Norton 2011).
+
+**Changed:** thinking lasts **1.35 s** (one settled ripple plus most of a scan sweep), and the sweep is phase-locked to start at Blocky's edge (new optional `phase` prop on `RodBeing`). Everything after it is the approved C1 choreography, shifted by +0.75 s. The accent tile now draws in with its rod (it showed on its own before). The watchdog is now 6 s.
+
+**Measured** (production, 5 first visits): CTA on screen 2.25–2.47 s; complete 2.60–2.63 s. **Tests:** typecheck ✅ · build ✅ · verify 123/123 · test:browser 98/98 · test:demo 16/16 · test:a11y 41/41.
+
+**Watch:** 2.6 s is longer than most preloader guidance. It's acceptable here because it plays on the first visit only, any input skips it, and the 3D scene loads during it. Compare `variant=full` vs `short` on conversation-start rate before keeping it (`INTENT` in `src/arrival/ArrivalIntro.tsx` is the one knob).

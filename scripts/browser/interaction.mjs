@@ -163,7 +163,8 @@ ok('brief: no consent → not sent, inline prompt', (await stage()) === 'brief' 
 await click('#c-consent', 200);
 await cta('send', 1700);
 ok('brief: simulated send → explicit "nothing was sent"', (await text('.context')).includes('Nothing was sent') && (await text('.context')).includes('DEMO-'));
-ok('brief: nothing persisted in the browser', await b.ev(`localStorage.length === 0 && sessionStorage.length === 0 && !document.body.innerHTML.includes('test@example.com')`));
+// The only storage allowed is the arrival's "intro seen this session" flag (src/arrival/plan.ts): no data the buyer entered.
+ok('brief: nothing persisted in the browser', await b.ev(`localStorage.length === 0 && Object.keys(sessionStorage).every((k) => k === 'formiq.arrival.v1' && sessionStorage.getItem(k) === '1') && !document.body.innerHTML.includes('test@example.com')`));
 const evs = await b.ev(`window.__formiqEvents.map((e) => e.name)`);
 const MILESTONES = ['experience_viewed', 'conversation_started', 'requirements_completed', 'configuration_viewed', 'scenario_compared', 'brief_generated', 'quote_request_started', 'experience_feedback'];
 ok('analytics: journey milestones recorded, each once', MILESTONES.every((n) => evs.filter((x) => x === n).length === 1), JSON.stringify(evs));
