@@ -1,0 +1,48 @@
+{
+  "name": "rack",
+  "private": true,
+  "version": "0.1.0",
+  "description": "FORMIQ (formerly RACK) — spatial commerce intelligence concept. Day 006 of 100 Days of Digital Craft. Fictional brand, illustrative data.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5196",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "verify": "node scripts/verify.ts",
+    "test:browser": "node scripts/browser/interaction.mjs http://localhost:5196/",
+    "shots": "node scripts/browser/shots.mjs http://localhost:5196/ screens",
+    "test:demo": "node scripts/browser/demo.mjs http://localhost:5196/demo/",
+    "test:a11y": "node scripts/browser/a11y.mjs http://localhost:5196/",
+    "film": "node scripts/browser/film.mjs http://localhost:5196/demo/?present screens/film"
+  },
+  "dependencies": {
+    "@fontsource-variable/hubot-sans": "^5.3.0",
+    "@fontsource-variable/inter-tight": "^5.3.0",
+    "@fontsource-variable/martian-mono": "^5.3.0",
+    "@fontsource-variable/mona-sans": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@lucasmarkes/hairline": "^0.5.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "clsx": "^2.1.1",
+    "gsap": "^3.15.1",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

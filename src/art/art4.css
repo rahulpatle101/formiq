@@ -1,0 +1,18 @@
+/* Round 4 — hero value proposition. The frame is the live app, scaled. */
+.r4-intro { max-width: 80ch; margin: 24px 0 28px; color: var(--ink-2); font-size: 13.5px; }
+.r4-grid { display: grid; gap: 28px; align-items: start; }
+.r4-grid[data-view="side"] { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); }
+.r4-grid[data-view="full"] { grid-template-columns: minmax(0, 1fr); }
+.r4-list { display: grid; gap: 14px; }
+.r4-h { padding: 16px 18px; border: 1px solid var(--rule); opacity: 0.72; }
+.r4-h[data-approved="true"] { opacity: 1; border-color: var(--ink-3); }
+.r4-h h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font: 500 15px/1.2 var(--sys); }
+.r4-h h2 span { font: 11px var(--plex); color: var(--ink-3); }
+.r4-h h2 em { margin-left: auto; font: normal 10.5px var(--plex); letter-spacing: 0.06em; text-transform: uppercase; color: var(--iq); }
+.r4-title { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; color: var(--chalk); }
+.r4-title span { color: var(--ink-3); }
+.r4-h p { margin: 0 0 4px; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+.r4-h b { color: var(--chalk); font-weight: 500; }
+.r4-frame { position: relative; overflow: hidden; border: 1px solid var(--rule); background: #1b1b1b; }
+.r4-frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+@media (max-width: 1000px) { .r4-grid[data-view="side"] { grid-template-columns: minmax(0, 1fr); } }

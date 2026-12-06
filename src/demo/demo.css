@@ -1,0 +1,134 @@
+/* FORMIQ — the film. Editorial layers over the live app. Tuned for a 1920 × 1080 recording. */
+html, body { overflow: hidden; }
+.demo-root { position: fixed; inset: 0; background: var(--color-bg); }
+
+/* Interface panels slightly enlarged on big screens so text reads on a recording. (Not the 3D: zoom would skew its
+   camera framing.) */
+.demo-app { position: absolute; inset: 0; }
+@media (min-width: 1600px) and (min-height: 900px) {
+  .demo-app .topbar > *, .demo-app .context-scroll, .demo-app .shell > .assistant .assistant-inner { zoom: 1.18; }
+  .demo-app .shell { grid-template-rows: calc(var(--header) * 1.18) minmax(0, 1fr) auto; }
+}
+.demo-root .suggest { display: none !important; }
+
+/* Nothing interactive-looking that the film doesn't use. */
+.demo-root[data-phase="film"] .stage-view,
+.demo-root[data-phase="film"] .stage-legend,
+.demo-root[data-phase="film"] .stage-inspect,
+.demo-root[data-phase="ended"] .stage-view,
+.demo-root .composer label:has(.check),
+.demo-root .composer .btn-ghost,
+.demo-root .orb-fab,
+.demo-root .topbar [data-cta="reset"] { display: none !important; }
+.demo-root[data-phase="landing"] .topbar,
+.demo-root[data-phase="landing"] .context,
+.demo-root[data-phase="landing"] .shell > .assistant { opacity: 0; }
+.demo-root .topbar, .demo-root .context, .demo-root .shell > .assistant { transition: opacity 900ms var(--ease-out); }
+.demo-root[data-present="true"][data-playing="true"] { cursor: none; }
+
+/* CTA spotlight (Outcome): a ring of light, no click. */
+.demo-root[data-spot="download"] [data-cta="download"],
+.demo-root[data-spot="quote"] [data-cta="quote"] { animation: dm-spot 1.6s var(--ease-out) 2; box-shadow: 0 0 0 1px #fff, 0 0 0 6px rgb(236 235 230 / 0.12), 0 0 40px rgb(236 235 230 / 0.25); }
+@keyframes dm-spot { 0% { box-shadow: 0 0 0 1px #fff, 0 0 0 0 rgb(236 235 230 / 0.5); } 70% { box-shadow: 0 0 0 1px #fff, 0 0 0 16px rgb(236 235 230 / 0); } 100% { box-shadow: 0 0 0 1px #fff, 0 0 0 6px rgb(236 235 230 / 0.12), 0 0 40px rgb(236 235 230 / 0.25); } }
+
+/* ── Problem ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+.dm-problem { position: absolute; inset: 0; z-index: 40; background: #060708; display: grid; align-content: center; padding: 0 9vw; overflow: hidden; visibility: hidden; }
+.dm-jargon { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: space-evenly; justify-content: space-around; gap: 6vh 6vw; padding: 8vh 6vw; pointer-events: none; }
+.dm-jargon span { font: 400 clamp(12px, 1vw, 19px) var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: rgb(236 235 230 / 0.13); transform: translateY(calc(sin(var(--i) * 1.7) * 3vh)); }
+.dm-words { position: relative; display: grid; gap: 0.02em; }
+.dm-word { font-size: clamp(56px, 7.2vw, 150px); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98; color: var(--color-ink); }
+.dm-word:nth-child(2) { color: #c9c8c2; }
+.dm-word:nth-child(3) { color: #9e9d97; }
+.dm-word:nth-child(4) { color: #75756f; }
+.dm-problem-line { position: absolute; left: 9vw; right: 9vw; top: 50%; transform: translateY(-50%); margin: 0; font-size: clamp(36px, 4.2vw, 84px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; max-width: 16ch; }
+
+/* ── Captions: over the 3D workspace, bottom left ─────────────────────────────────────────────────────────────── */
+.dm-caps { position: absolute; left: calc(40vw + 12px); right: 12px; bottom: 12px; height: 46vh; z-index: 30; pointer-events: none; border-radius: 0 0 14px 14px; overflow: hidden; }
+.dm-cap-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgb(3 6 14 / 0.88), rgb(3 6 14 / 0.55) 45%, transparent); opacity: 0; transition: opacity 600ms; }
+.demo-root[data-phase="film"][data-captions="true"] .dm-cap-scrim { opacity: 1; }
+.demo-root[data-captions="false"] .dm-cap { display: none; }
+.dm-cap { position: absolute; left: 4.2vw; right: 4vw; bottom: 7vh; margin: 0; font-size: clamp(34px, 3.1vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; color: #f4f3ee; max-width: 15ch; text-wrap: balance; visibility: hidden; text-shadow: 0 2px 30px rgb(0 0 0 / 0.5); }
+.dm-cap .w { display: inline-block; white-space: pre; }
+
+/* ── Brand ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+.dm-brand { position: absolute; inset: 0; z-index: 45; display: grid; place-content: center; justify-items: center; text-align: center; background: radial-gradient(80% 70% at 50% 50%, #16171a 0%, #050608 70%); visibility: hidden; }
+.dm-brand-mark { margin: 0; font-size: clamp(80px, 11vw, 220px); font-weight: 650; letter-spacing: 0.32em; margin-right: -0.32em; line-height: 1; }
+.dm-brand-line { margin: 3vh 0 0; font-size: clamp(22px, 2vw, 40px); font-weight: 500; letter-spacing: -0.02em; color: #d6d5cf; }
+.dm-brand-meta { margin: 5vh 0 0; font: 400 clamp(11px, 0.85vw, 16px) var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-3); }
+.dm-brand-fine { position: absolute; left: 0; right: 0; bottom: 11vh; margin: 0; font: 400 clamp(10px, 0.7vw, 13px) var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); }
+.dm-end-ctas { display: flex; gap: 10px; justify-content: center; margin-top: 5vh; }
+
+/* ── Landing ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+.dm-landing { position: absolute; inset: 0; z-index: 35; display: grid; align-content: center; justify-items: start; padding: 0 7vw; background: linear-gradient(90deg, #101113 0%, #101113 34%, rgb(10 11 12 / 0.82) 46%, transparent 66%); animation: fade-in 900ms var(--ease-out) both; }
+.dm-landing-mark { margin: 2.4vh 0 0; font-size: clamp(64px, 7.5vw, 150px); font-weight: 650; letter-spacing: 0.28em; line-height: 1; }
+.dm-landing-line { margin: 4vh 0 0; font-size: clamp(24px, 2.3vw, 46px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; color: var(--color-ink); }
+.dm-landing-line span { color: var(--color-ink-3); }
+.dm-landing-sub { margin: 2.4vh 0 0; font-size: clamp(14px, 1vw, 19px); color: var(--color-ink-2); max-width: 36ch; }
+.dm-landing-ctas { display: flex; gap: 10px; margin-top: 4.5vh; }
+.dm-cta { height: 48px; padding: 0 22px; font-size: 15px; border-radius: 10px; text-decoration: none; }
+.dm-landing-fine { margin: 3vh 0 0; font: 400 11px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-3); }
+
+/* ── Controls ────────────────────────────────────────────────────────────────────────────────────────────────── */
+.dm-controls { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 60; width: min(980px, 94vw); display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; border: 1px solid rgb(255 255 255 / 0.08); background: rgb(10 11 12 / 0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: opacity 300ms; }
+.demo-root[data-playing="true"] .dm-controls { opacity: 0.25; }
+.demo-root .dm-controls:hover, .demo-root .dm-controls:focus-within { opacity: 1; }
+.dm-btn { flex: none; height: 30px; min-width: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: var(--color-ink-2); font: 500 12px var(--font-sans); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.dm-btn:hover { color: var(--color-ink); background: rgb(255 255 255 / 0.06); }
+.dm-btn[aria-pressed="false"] { color: var(--color-ink-3); }
+.dm-exit { margin-left: 4px; border: 1px solid var(--color-line-2); }
+.dm-time { font-size: 11px; color: var(--color-ink-3); flex: none; }
+.dm-track { position: relative; flex: 1; height: 26px; cursor: pointer; }
+.dm-track::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: rgb(255 255 255 / 0.12); border-radius: 2px; }
+.dm-bar { position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: var(--color-ink); transform-origin: left; transform: scaleX(0); border-radius: 2px; }
+.dm-chap { position: absolute; top: 7px; width: 12px; height: 12px; margin-left: -6px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; padding: 0; }
+.dm-chap::after { content: ""; position: absolute; left: 4px; top: 4px; width: 4px; height: 4px; border-radius: 50%; background: var(--color-ink-3); }
+.dm-chap[data-on="true"]::after { background: var(--color-ink); box-shadow: 0 0 0 3px rgb(236 235 230 / 0.15); }
+.dm-chap span { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font: 400 9.5px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); white-space: nowrap; opacity: 0; transition: opacity 150ms; pointer-events: none; }
+.dm-chap:hover span, .dm-chap:focus-visible span, .dm-chap[data-on="true"] span { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-landing { animation: none; }
+  .demo-root[data-spot="quote"] [data-cta="quote"] { animation: none; }
+}
+
+/* ── Vertical (1080 × 1920, rendered at 540 × 960 @2x): model on top, scene, then the assistant docked (not a sheet) ── */
+@media (max-width: 860px) {
+  .demo-app .shell { grid-template-rows: var(--header) 36dvh minmax(0, 1fr) auto; grid-template-areas: "top" "vis" "ctx" "dock"; }
+  .demo-app .shell > .assistant { position: static; grid-area: dock; transform: none !important; height: auto; border-radius: 0; box-shadow: none; background: var(--color-bg); backdrop-filter: none; -webkit-backdrop-filter: none; border-top: 1px solid var(--color-line); padding-bottom: 0; transition: none; }
+  .demo-app .shell > .assistant .assistant-inner { height: auto; max-height: 30dvh; }
+  .demo-app .shell > .assistant .log { max-height: 15dvh; }
+  .demo-root .sheet-handle, .demo-root .sheet-scrim, .demo-root .starters, .demo-root .log .label.mb-2 { display: none !important; }
+  .demo-root .orb-stage { flex-direction: row; gap: 12px; padding: 8px 14px; }
+  .demo-root .orb-stage p { display: none; }
+  .demo-root .cta-bar { padding-right: 14px; }
+  .dm-caps { left: 6px; right: 6px; top: calc(var(--header) + 6px); bottom: auto; height: calc(36dvh - 6px); border-radius: 12px; }
+  .dm-cap { left: 6vw; right: 6vw; bottom: 3.2vh; font-size: clamp(28px, 7.6vw, 44px); max-width: 13ch; }
+  .dm-problem { padding: 0 8vw; }
+  .dm-problem-line { left: 8vw; right: 8vw; font-size: clamp(34px, 9vw, 52px); }
+  .dm-word { font-size: clamp(48px, 13vw, 80px); }
+  .dm-jargon span { font-size: 10px; }
+  .dm-brand-mark { font-size: clamp(64px, 17vw, 120px); }
+  .dm-brand-line { font-size: clamp(20px, 5.4vw, 30px); }
+  .dm-brand-meta { font-size: 10px; }
+  .dm-brand-fine { font-size: 9px; padding: 0 8vw; }
+}
+
+/* ── FORMIQ ── */
+.dm-word, .dm-cap { font-family: var(--font-display); font-weight: var(--display-weight); font-variation-settings: var(--display-axes); letter-spacing: var(--display-tracking); }
+.dm-word { font-weight: 300; font-size: clamp(64px, 8.3vw, 172px); line-height: 0.95; }
+.dm-problem-line { font-family: var(--font-display); font-weight: 300; font-variation-settings: var(--display-axes); letter-spacing: var(--display-tracking); font-size: clamp(42px, 4.85vw, 96px); line-height: 0.98; }
+@media (max-width: 860px) { .dm-problem-line { font-size: clamp(38px, 10.4vw, 60px); } }
+/* Captions sit over moving 3D: one step heavier than headlines so the modules hold up. */
+.dm-cap { font-weight: 400; font-size: clamp(38px, 3.55vw, 74px); line-height: 1; }
+@media (max-width: 860px) { .dm-cap { font-size: clamp(32px, 8.6vw, 50px); } .dm-word { font-size: clamp(54px, 15vw, 92px); } }
+svg.dm-brand-mark { width: clamp(420px, 46vw, 900px); margin: 0; letter-spacing: 0; }
+.dm-brand-line { font-family: var(--font-display); font-weight: 300; font-variation-settings: var(--display-axes); letter-spacing: var(--display-tracking); }
+.dm-landing-mark { letter-spacing: 0; margin-left: 0; }
+.dm-landing-mark .fq-word { width: clamp(300px, 34vw, 640px); margin: 0 auto; }
+.dm-cap-scrim { background: linear-gradient(to top, rgb(10 11 12 / 0.9), rgb(10 11 12 / 0.55) 45%, transparent); }
+@media (max-width: 860px) { svg.dm-brand-mark { width: 82vw; } }
+
+/* The brief's sheet preview is portalled into this host: above the app, below captions (30) and brand (45). */
+.dm-sheet-host { position: absolute; inset: 0; z-index: 29; pointer-events: none; }
+.dm-sheet-host > * { pointer-events: auto; }
+.dm-sheet-host .sheets-bar { padding-left: calc(40vw + 20px); }

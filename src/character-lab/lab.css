@@ -1,0 +1,47 @@
+:root { --bg: #101113; --s1: #141518; --s2: #191a1e; --line: #26282c; --line-2: #34373c; --ink: #e9e8e3; --ink-2: #aeada8; --ink-3: #85878b; --acc: #5b7cff;
+  --ui: 'TASA Orbiter', system-ui, sans-serif; --mono: 'Uncut Plan8', ui-monospace, monospace; --display: 'Handjet', sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--ui); -webkit-font-smoothing: antialiased; font-synthesis: none; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+.cl { max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 28px; }
+.cl-head { display: grid; gap: 14px; }
+.cl h1 { margin: 0; font: 300 46px/1 var(--display); font-variation-settings: "ELSH" 2, "ELGR" 1; letter-spacing: 0.01em; }
+.cl h2 { margin: 0; font: 400 26px/1.1 var(--display); font-variation-settings: "ELSH" 2, "ELGR" 1; }
+.cl-head p { margin: 0; color: var(--ink-2); max-width: 80ch; }
+.cl-states { display: flex; flex-wrap: wrap; gap: 4px; }
+.cl-states button { border: 1px solid var(--line-2); background: transparent; padding: 7px 12px; cursor: pointer; color: var(--ink-2); font: 400 11px var(--mono); text-transform: uppercase; letter-spacing: 0.03em; }
+.cl-states button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cl-what { font-size: 13px; }
+.cl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.cl-card { border: 1px solid var(--line); background: var(--s1); padding: 18px; display: grid; gap: 10px; align-content: start; }
+.cl-stage { display: grid; place-items: center; padding: 18px 0; background: radial-gradient(circle at 50% 45%, #17181c, var(--s1) 70%); }
+.cl-card p { margin: 0; color: var(--ink-2); font-size: 13px; }
+.cl-pm { display: grid; gap: 2px; } .cl-pm span:last-child { color: var(--ink-3); }
+.cl-sizes { display: flex; gap: 16px; align-items: flex-end; border-top: 1px solid var(--line); padding-top: 12px; }
+.cl-sizes figure { margin: 0; display: grid; justify-items: center; gap: 4px; }
+.cl-sizes figcaption { font: 10px var(--mono); color: var(--ink-3); }
+.being { display: block; }
+.cl-convo { border: 1px solid var(--line); padding: 18px; display: grid; gap: 10px; }
+.cl-convo p { margin: 0; color: var(--ink-2); }
+.cl-convo-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.cl-convo form { flex: 1; min-width: 260px; display: flex; gap: 8px; border: 1px solid var(--line-2); padding: 5px; background: var(--s1); }
+.cl-convo form:focus-within { border-color: var(--acc); }
+.cl-convo input { flex: 1; border: 0; background: none; padding: 8px; outline: none; }
+.cl-convo form button { border: 0; background: var(--ink); color: var(--bg); padding: 0 14px; cursor: pointer; font-weight: 500; }
+.cl-log { margin: 0; padding: 0; list-style: none; font: 11.5px/1.6 var(--mono); color: var(--ink-3); }
+/* Round 2 */
+.rod-being { display: block; }
+.rod-being canvas { display: block; }
+.cl-r2 { border: 1px solid var(--line); background: var(--s1); padding: 18px; display: grid; grid-template-columns: minmax(260px, 1fr) auto; gap: 18px 24px; }
+.cl-r2-intro { display: grid; gap: 10px; align-content: start; }
+.cl-r2-intro p { margin: 0; color: var(--ink-2); font-size: 13px; max-width: 60ch; }
+.cl-r2-main { display: grid; gap: 10px; }
+.cl-r2-hero { padding: 0; }
+.cl-r2-compare { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+.cl-r2-compare figure { margin: 0; display: grid; justify-items: center; gap: 4px; background: radial-gradient(circle at 50% 45%, #17181c, var(--s1) 70%); }
+.cl-r2-compare figcaption { font: 10px var(--mono); color: var(--ink-3); padding-bottom: 6px; }
+.cl-round { color: var(--ink-2); }
+@media (max-width: 760px) { .cl-r2 { grid-template-columns: 1fr; } .cl-r2-hero .rod-being { width: 100% !important; max-width: 360px; } }
+.cl-r2-hero .rod-being { max-width: 100%; aspect-ratio: 1 / 1; height: auto !important; }
+.cl-r2-hero .rod-being canvas { width: 100% !important; height: 100% !important; }

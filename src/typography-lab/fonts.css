@@ -1,0 +1,22 @@
+/* Lab fonts — local files only, each beside its licence in typography-lab/fonts/<family>/.
+   Family names carry a "Lab" prefix so a copy installed on this machine can never be picked up instead. */
+@font-face { font-family: 'Lab Uncut Sans'; src: url('../../typography-lab/fonts/uncut-sans/UncutSans-VF.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Lab Uncut Plan8'; src: url('../../typography-lab/fonts/uncut-plan8/UncutPlan8-VF.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lab TASA Orbiter'; src: url('../../typography-lab/fonts/tasa-orbiter/TASAOrbiter-VF.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Lab Aspekta'; src: url('../../typography-lab/fonts/aspekta/Aspekta-VF.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Lab Overused Grotesk'; src: url('../../typography-lab/fonts/overused-grotesk/OverusedGrotesk-VF.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Lab Miedinger'; src: url('../../typography-lab/fonts/miedinger/Miedinger-Book.otf') format('opentype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lab Miedinger'; src: url('../../typography-lab/fonts/miedinger/Miedinger-Bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Lab Hedvig Sans'; src: url('../../typography-lab/fonts/hedvig-sans/HedvigLettersSans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lab Hedvig Serif'; src: url('../../typography-lab/fonts/hedvig-serif/HedvigLettersSerif-VF.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lab Opening Hours Sans'; src: url('../../typography-lab/fonts/opening-hours-sans/OpeningHoursSans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lab Redaction'; src: url('../../typography-lab/fonts/redaction/Redaction-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lab Redaction'; src: url('../../typography-lab/fonts/redaction/Redaction-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Lab Redaction 20'; src: url('../../typography-lab/fonts/redaction/Redaction20-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lab Redaction 50'; src: url('../../typography-lab/fonts/redaction/Redaction50-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lab Le Murmure'; src: url('../../typography-lab/fonts/le-murmure/LeMurmure-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lab Handjet'; src: url('../../typography-lab/fonts/handjet/Handjet-VF.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Lab Commit Mono'; src: url('../../typography-lab/fonts/commit-mono/CommitMono-VF.woff2') format('woff2'); font-weight: 200 700; font-display: swap; }
+@font-face { font-family: 'Lab Fragment Mono'; src: url('../../typography-lab/fonts/fragment-mono/FragmentMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lab Necto Mono'; src: url('../../typography-lab/fonts/necto-mono/NectoMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lab Sligoil'; src: url('../../typography-lab/fonts/sligoil/Sligoil-VF.woff2') format('woff2'); font-weight: 90 120; font-display: swap; }

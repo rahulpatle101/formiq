@@ -1,0 +1,5 @@
+/* FORMIQ type (typography lab pairing D1, approved 2026-12-05). All SIL OFL 1.1; licences in public/fonts/licenses/.
+   Local, hashed by Vite. Variable fonts declare their real ranges; nothing is synthesised (font-synthesis: none). */
+@font-face { font-family: "Handjet"; src: url("../assets/fonts/Handjet-VF.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "TASA Orbiter"; src: url("../assets/fonts/TASAOrbiter-VF.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Uncut Plan8"; src: url("../assets/fonts/UncutPlan8-VF.woff2") format("woff2"); font-weight: 400; font-display: swap; }

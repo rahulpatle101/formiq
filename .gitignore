@@ -1,0 +1,22 @@
+# Private business knowledge — never commit or deploy (contains named prospect contacts and unvalidated research)
+docs/business/
+docs/private/
+
+# Build / tooling
+node_modules/
+dist/
+.DS_Store
+*.local
+.env
+.env.*
+screens/
+
+# Files that name the provisional prospect — keep out of git and any deploy
+CLAUDE.md
+MISSION.md
+RACK_RESEARCH.md
+
+# Large local media (reference videos, screen recordings) — kept on disk, not in git
+openscreen/
+references/
+*.tsbuildinfo
